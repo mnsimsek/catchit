@@ -13,7 +13,7 @@
   async function play() {
     clearTimeout(timer);
     if (!order.length) order = shuffle(D.words);
-    const group = shuffle(order.pop()), answer = group[0];
+    const group = shuffle(order.pop()).slice(0, 3), answer = group[0];
     $('go').hidden = true; $('opts').innerHTML = ''; tongue(0); face(0);
     $('moon').hidden = false; $('flash').textContent = answer;
     $('msg').textContent = D.look; $('dot').style.visibility = 'visible';
